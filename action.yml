@@ -1,0 +1,24 @@
+name: Setup Conan
+description: Installs Conan with package cache
+inputs:
+  user-directory:
+    description: Where to look for Conan config dirs
+    required: true
+
+  cache-prefix:
+    description: How to prefix the virtual environment cache
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - name: Install Conan
+      uses: turtlebrowser/get-conan@main
+
+    - name: Setup Conan cache
+      uses: actions/cache@v5
+      with:
+        path: ${{ inputs.user-directory }}/.conan2/p
+        key: ${{ inputs.cache-prefix }}-${{ hashFiles('conanfile.txt') }}
+        restore-keys: |
+          ${{ inputs.cache-prefix }}-
