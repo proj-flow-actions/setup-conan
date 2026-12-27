@@ -9,14 +9,19 @@ inputs:
     description: How to prefix the virtual environment cache
     required: true
 
+  install:
+    description: Whether to install Conan; set to false if it is already installed
+    default: "true"
+
 runs:
   using: composite
   steps:
     - name: Install Conan
+      if: ${{ inputs.install == 'true' }}
       uses: turtlebrowser/get-conan@main
 
     - name: Setup Conan cache
-      uses: actions/cache@v5
+      uses: actions/cache@v6
       with:
         path: ${{ inputs.user-directory }}/.conan2/p
         key: ${{ inputs.cache-prefix }}-${{ hashFiles('conanfile.txt') }}
